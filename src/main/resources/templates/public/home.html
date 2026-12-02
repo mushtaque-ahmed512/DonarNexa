@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DonorNexa | Connecting Donors. Bridging Lives. Saving Hope.</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .pulse-critical {
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.5); }
+            70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+        }
+        .stat-card {
+            border-radius: 1rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1) !important;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark dn-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}">DonorNexa</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#homeNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="homeNavbar">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                <li class="nav-item">
+                    <a class="nav-link text-white" th:href="@{/login/donor}">Donor Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" th:href="@{/login/hospital}">Hospital Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white-50" th:href="@{/admin/login}">Admin Portal</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="btn btn-outline-light btn-sm dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Register Account
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow">
+                        <li><a class="dropdown-item py-2" th:href="@{/register/donor}">Register as Donor</a></li>
+                        <li><a class="dropdown-item py-2" th:href="@{/register/hospital}">Register Hospital</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-light btn-sm dn-register fw-semibold" th:href="@{/register/donor}">Become a Donor</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<main class="container py-5 flex-grow-1">
+    <section class="hero p-4 p-md-5 rounded-4 shadow-sm text-white position-relative overflow-hidden mb-5">
+        <span class="badge text-bg-light mb-3 fw-semibold">Smart Emergency Blood-Donor Coordination Portal</span>
+        <h1 class="display-4 fw-bold">Connecting Donors.<br>Bridging Lives. Saving Hope.</h1>
+        <p class="lead mt-3 max-w-750">
+            A state-of-the-art emergency blood coordination platform connecting accredited hospitals across Pakistan with verified voluntary blood donors in real time.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+            <a class="btn btn-light btn-lg dn-register fw-bold px-4 shadow" th:href="@{/register/donor}">Register as a Donor</a>
+            <a class="btn btn-outline-light btn-lg fw-semibold px-4" th:href="@{/register/hospital}">Register Hospital</a>
+            <a class="btn btn-link text-white text-decoration-none d-flex align-items-center" th:href="@{/login}">
+                Existing Member? Sign In &rarr;
+            </a>
+        </div>
+    </section>
+
+    <!-- Live Platform Impact Statistics (AJAX Live Polling) -->
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h3 class="fw-bold text-dark mb-0">Platform Impact &amp; Vital Statistics</h3>
+                <small class="text-muted">Live system metrics updated in real time</small>
+            </div>
+            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
+                <span class="spinner-grow spinner-grow-sm me-1" role="status" style="width: 0.5rem; height: 0.5rem;"></span> Live Telemetry
+            </span>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-sm-6 col-lg-3">
+                <div class="card stat-card border-0 shadow-sm p-4 bg-white border-start border-danger border-4">
+                    <span class="text-muted small fw-semibold text-uppercase">Active Emergencies</span>
+                    <h2 class="display-6 fw-bold text-danger mt-2 mb-0" id="stat-active-requests">&mdash;</h2>
+                    <small class="text-muted">Open Hospital Demands</small>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="card stat-card border-0 shadow-sm p-4 bg-white border-start border-primary border-4">
+                    <span class="text-muted small fw-semibold text-uppercase">Registered Donors</span>
+                    <h2 class="display-6 fw-bold text-primary mt-2 mb-0" id="stat-registered-donors">&mdash;</h2>
+                    <small class="text-muted">Verified Volunteers</small>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="card stat-card border-0 shadow-sm p-4 bg-white border-start border-success border-4">
+                    <span class="text-muted small fw-semibold text-uppercase">Units Fulfilled</span>
+                    <h2 class="display-6 fw-bold text-success mt-2 mb-0" id="stat-fulfilled-units">&mdash;</h2>
+                    <small class="text-muted">Transfusions Completed</small>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="card stat-card border-0 shadow-sm p-4 bg-white border-start border-warning border-4">
+                    <span class="text-muted small fw-semibold text-uppercase">Estimated Lives Saved</span>
+                    <h2 class="display-6 fw-bold text-warning mt-2 mb-0" id="stat-lives-saved">&mdash;</h2>
+                    <small class="text-muted">Based on WHO Multipliers</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Emergency Blood Board (Live Countdown & Privacy Protection) -->
+    <section class="mb-5">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-header bg-white py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom">
+                <div>
+                    <h4 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                        <span class="text-danger">&#9888;</span> Live Emergency Blood Coordination Board
+                    </h4>
+                    <p class="text-muted small mb-0">Active requisitions requiring immediate donor response. Patient privacy is strictly protected.</p>
+                </div>
+                <div>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="loadEmergencies()">
+                        &#x21bb; Refresh Board
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div id="emergencies-loading" class="text-center py-5 text-muted">
+                    <div class="spinner-border text-danger mb-2" role="status"></div>
+                    <div>Scanning live hospital network for active emergencies...</div>
+                </div>
+                <div id="emergencies-empty" class="text-center py-5 text-muted d-none">
+                    <div class="h5 fw-bold text-success mb-1">&#10004; No Critical Emergencies Pending</div>
+                    <p class="small text-muted mb-0">All active blood requisitions are currently fulfilled or in transfusion.</p>
+                </div>
+                <div class="table-responsive d-none" id="emergencies-table-container">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Urgency</th>
+                                <th>Blood Group</th>
+                                <th>Hospital</th>
+                                <th>City</th>
+                                <th>Units Required</th>
+                                <th>Time Remaining</th>
+                                <th class="text-end pe-4">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="emergencies-tbody">
+                            <!-- Populated dynamically via AJAX -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer bg-light px-4 py-3 small text-muted d-flex justify-content-between align-items-center">
+                <span><strong class="text-dark">Privacy Notice:</strong> In compliance with health data standards, patient identities and medical diagnoses are confidential.</span>
+                <a th:href="@{/login/donor}" class="fw-semibold text-danger text-decoration-none">Log in to respond &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portal Sections: Donor, Hospital, Administrator -->
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-dark mb-1">Access DonorNexa Subsystems</h2>
+        <p class="text-muted">Choose your portal to sign in or register your profile</p>
+    </div>
+
+    <section class="row g-4 mb-5">
+
+        <!-- 1. Donor Section -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 border-0 shadow-sm p-4 rounded-4 hover-lift border-top border-danger border-4">
+                <div class="mb-3">
+                    <h3 class="h5 fw-bold text-dark mb-0">Volunteer Donors</h3>
+                    <small class="text-danger fw-semibold">Community Lifesavers</small>
+                </div>
+                <p class="text-muted small flex-grow-1">
+                    Manage your volunteer profile, availability schedules, medical eligibility records, and respond to real-time hospital emergency requests.
+                </p>
+                <div class="d-grid gap-2 mt-3">
+                    <a class="btn btn-danger btn-sm fw-semibold" th:href="@{/register/donor}">
+                        Register as Donor
+                    </a>
+                    <a class="btn btn-outline-secondary btn-sm" th:href="@{/login/donor}">
+                        Donor Login
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Hospital Section -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 border-0 shadow-sm p-4 rounded-4 hover-lift border-top border-primary border-4">
+                <div class="mb-3">
+                    <h3 class="h5 fw-bold text-dark mb-0">Healthcare Facilities</h3>
+                    <small class="text-primary fw-semibold">Hospitals &amp; Blood Banks</small>
+                </div>
+                <p class="text-muted small flex-grow-1">
+                    Issue emergency blood requests, verify blood transfusion inventories, and mobilize nearby compatible donors instantly with geographic precision.
+                </p>
+                <div class="d-grid gap-2 mt-3">
+                    <a class="btn btn-primary btn-sm fw-semibold" th:href="@{/register/hospital}">
+                        Register Hospital
+                    </a>
+                    <a class="btn btn-outline-secondary btn-sm" th:href="@{/login/hospital}">
+                        Hospital Login
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Administrator Section -->
+        <div class="col-lg-4 col-md-12">
+            <div class="card h-100 border-0 shadow-sm p-4 rounded-4 hover-lift border-top border-dark border-4 bg-white">
+                <div class="mb-3">
+                    <h3 class="h5 fw-bold text-dark mb-0">Administrator Portal</h3>
+                    <small class="text-dark fw-semibold">Platform &amp; Operations Command</small>
+                </div>
+                <p class="text-muted small flex-grow-1">
+                    Dedicated operations terminal for system administrators to triage verification queues, manage users, audit system logs, and inspect platform analytics.
+                </p>
+                <div class="d-grid gap-2 mt-3">
+                    <a class="btn btn-dark btn-sm fw-semibold" th:href="@{/admin/login}">
+                        Administrator Portal
+                    </a>
+                    <a class="btn btn-outline-dark btn-sm" th:href="@{/admin/login}">
+                        Secure Admin Login
+                    </a>
+                </div>
+                <div class="mt-2 text-center">
+                    <span class="text-muted" style="font-size: 0.75rem;">Internal access only. No public admin registration.</span>
+                </div>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-white border-top py-4 text-secondary">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <strong>DonorNexa</strong> &bull; Connecting Donors. Bridging Lives. Saving Hope.
+            <div class="small text-muted">&copy; 2026 DonorNexa Emergency Coordination Platform. All rights reserved.</div>
+        </div>
+        <div class="d-flex gap-3 small">
+            <a th:href="@{/register/donor}" class="text-decoration-none text-muted">Register Donor</a>
+            <a th:href="@{/register/hospital}" class="text-decoration-none text-muted">Register Hospital</a>
+            <a th:href="@{/login/donor}" class="text-decoration-none text-muted">Donor Login</a>
+            <a th:href="@{/login/hospital}" class="text-decoration-none text-muted">Hospital Login</a>
+            <a th:href="@{/admin/login}" class="text-decoration-none text-danger fw-semibold">Administrator Portal</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Live AJAX Telemetry & Countdown Script -->
+<script>
+    let emergencyData = [];
+
+    async function loadStats() {
+        try {
+            const resp = await fetch('/api/public/stats');
+            if (resp.ok) {
+                const data = await resp.json();
+                document.getElementById('stat-active-requests').textContent = data.activeRequests ?? 0;
+                document.getElementById('stat-registered-donors').textContent = data.registeredDonors ?? 0;
+                document.getElementById('stat-fulfilled-units').textContent = data.fulfilledUnits ?? 0;
+                document.getElementById('stat-lives-saved').textContent = data.livesSaved ?? 0;
+            }
+        } catch (e) {
+            console.error('Failed to load platform stats:', e);
+        }
+    }
+
+    async function loadEmergencies() {
+        try {
+            const resp = await fetch('/api/public/emergencies');
+            const loading = document.getElementById('emergencies-loading');
+            const empty = document.getElementById('emergencies-empty');
+            const container = document.getElementById('emergencies-table-container');
+            const tbody = document.getElementById('emergencies-tbody');
+
+            if (resp.ok) {
+                emergencyData = await resp.json();
+                loading.classList.add('d-none');
+
+                if (!emergencyData || emergencyData.length === 0) {
+                    empty.classList.remove('d-none');
+                    container.classList.add('d-none');
+                } else {
+                    empty.classList.add('d-none');
+                    container.classList.remove('d-none');
+                    renderEmergenciesTable();
+                }
+            }
+        } catch (e) {
+            console.error('Failed to load emergencies:', e);
+        }
+    }
+
+    function renderEmergenciesTable() {
+        const tbody = document.getElementById('emergencies-tbody');
+        tbody.innerHTML = '';
+
+        emergencyData.forEach((item, index) => {
+            const tr = document.createElement('tr');
+            if (item.urgency === 'CRITICAL') {
+                tr.className = 'table-danger-subtle';
+            }
+
+            let urgencyBadge = '<span class="badge bg-secondary">NORMAL</span>';
+            if (item.urgency === 'CRITICAL') {
+                urgencyBadge = '<span class="badge bg-danger pulse-critical px-2 py-1">&#9888; CRITICAL</span>';
+            } else if (item.urgency === 'URGENT') {
+                urgencyBadge = '<span class="badge bg-warning text-dark px-2 py-1">URGENT</span>';
+            }
+
+            tr.innerHTML = `
+                <td class="ps-4">${urgencyBadge}</td>
+                <td>
+                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle fs-6 px-3 py-1">
+                        ${item.bloodGroupDisplay || item.bloodGroup}
+                    </span>
+                </td>
+                <td class="fw-semibold text-dark">${escapeHtml(item.hospitalName)}</td>
+                <td class="text-muted">${escapeHtml(item.cityName)}</td>
+                <td>
+                    <span class="fw-bold text-dark">${item.unitsNeeded}</span> unit(s)
+                    <small class="text-muted d-block">${item.unitsFulfilled} fulfilled</small>
+                </td>
+                <td>
+                    <span class="badge bg-dark font-monospace px-2 py-1" id="timer-${index}">
+                        ${formatRemainingTime(item.remainingSeconds)}
+                    </span>
+                </td>
+                <td class="text-end pe-4">
+                    <a href="/login/donor" class="btn btn-sm btn-outline-danger fw-semibold">
+                        Donate Now
+                    </a>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function formatRemainingTime(seconds) {
+        if (seconds <= 0) return 'Expired';
+        const hrs = Math.floor(seconds / 3600);
+        const mins = Math.floor((seconds % 3600) / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${String(hrs).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>'"]/g, tag => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            "'": '&#39;',
+            '"': '&quot;'
+        }[tag] || tag));
+    }
+
+    // Countdown tick every second
+    setInterval(() => {
+        if (emergencyData && emergencyData.length > 0) {
+            emergencyData.forEach((item, index) => {
+                if (item.remainingSeconds > 0) {
+                    item.remainingSeconds--;
+                    const timerElem = document.getElementById(`timer-${index}`);
+                    if (timerElem) {
+                        timerElem.textContent = formatRemainingTime(item.remainingSeconds);
+                    }
+                }
+            });
+        }
+    }, 1000);
+
+    // Initial load and periodic refresh
+    document.addEventListener('DOMContentLoaded', () => {
+        loadStats();
+        loadEmergencies();
+        // Refresh telemetry every 30s
+        setInterval(loadStats, 30000);
+        setInterval(loadEmergencies, 30000);
+    });
+</script>
+
+</body>
+</html>

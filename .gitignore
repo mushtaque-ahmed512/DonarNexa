@@ -1,0 +1,56 @@
+#target/
+#.idea/
+#*.iml
+#.vscode/
+#.DS_Store
+#.env
+#uploads/
+#logs/
+#donornexa-admin-credentials.txt
+#*credentials*.txt
+#database_backup/
+#*.sql
+
+
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Java
+*.class
+*.log
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Eclipse / Spring Tool Suite
+.classpath
+.project
+.settings/
+.sts4-cache/
+
+# VS Code
+.vscode/
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Local application configuration
+application-local.properties
+application-local.yml
+application-secret.properties
+application-secret.yml
+
+# Temporary files
+*.tmp
+*.bak
+
+

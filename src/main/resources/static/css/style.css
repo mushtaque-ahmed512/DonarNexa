@@ -1,0 +1,455 @@
+:root {
+    --dn-red: #b5122b;
+    --dn-red-dark: #850d20;
+    --dn-soft: #fff3f4;
+}
+body {
+    background: #fffafa;
+    color: #292929;
+}
+.dn-navbar {
+    background: var(--dn-red-dark);
+}
+.hero {
+    color: white;
+    background: linear-gradient(120deg, #8f1024, #d52b45);
+    box-shadow: 0 1rem 2.5rem rgba(133, 13, 32, .14);
+}
+.dn-register {
+    color: var(--dn-red-dark);
+}
+.info-card {
+    padding: 1.5rem;
+    border: 1px solid #f1dadd;
+    border-radius: 1rem;
+    background: white;
+}
+.info-card h2 {
+    color: var(--dn-red-dark);
+}
+
+/* ── Auth pages ─────────────────────────────────────────────── */
+.auth-card {
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 4px 24px rgba(133,13,32,.10);
+    padding: 2.5rem 2rem;
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+}
+.auth-card-wide {
+    max-width: 640px;
+}
+.auth-title {
+    color: var(--dn-red-dark);
+    font-weight: 700;
+}
+.auth-subtitle {
+    color: #777;
+    font-size: .93rem;
+}
+.form-label { font-weight: 500; }
+.required-star { color: var(--dn-red); margin-left: 2px; }
+
+.btn-dn-primary {
+    background: var(--dn-red);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+}
+.btn-dn-primary:hover, .btn-dn-primary:focus {
+    background: var(--dn-red-dark);
+    color: #fff;
+}
+.btn-dn-outline {
+    border: 2px solid var(--dn-red);
+    color: var(--dn-red);
+    font-weight: 600;
+    background: transparent;
+}
+.btn-dn-outline:hover {
+    background: var(--dn-soft);
+}
+
+/* password toggle */
+.pw-wrapper { position: relative; }
+.pw-toggle {
+    position: absolute; right: 12px; top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer; color: #888; border: none;
+    background: none; padding: 0;
+}
+.pw-toggle:hover { color: var(--dn-red); }
+
+/* Register selector cards */
+.role-card {
+    border: 2px solid #f1dadd;
+    border-radius: 1rem;
+    padding: 2rem;
+    background: #fff;
+    transition: border-color .2s, box-shadow .2s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+.role-card:hover {
+    border-color: var(--dn-red);
+    box-shadow: 0 4px 16px rgba(181,18,43,.12);
+    color: inherit;
+}
+.role-icon { font-size: 2.5rem; }
+
+/* Dashboard */
+.dashboard-header {
+    background: linear-gradient(120deg, #8f1024, #d52b45);
+    color: #fff;
+    padding: 2rem;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+}
+.phase-badge {
+    background: rgba(255,255,255,.18);
+    color: #fff;
+    padding: .3rem .8rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: .6rem;
+}
+.feature-card {
+    background: #fff;
+    border: 1px solid #f1dadd;
+    border-radius: .75rem;
+    padding: 1.5rem;
+    height: 100%;
+}
+.feature-card h5 { color: var(--dn-red-dark); }
+.coming-soon {
+    background: #fff3f4;
+    border: 1px dashed #e6a0aa;
+    border-radius: .5rem;
+    padding: .5rem 1rem;
+    font-size: .88rem;
+    color: #9e3045;
+    display: inline-block;
+}
+
+/* ── Phase 4: Donor Management Styles ────────────────────────── */
+.donor-nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    transition: color 0.15s ease-in-out;
+}
+.donor-nav-link:hover, .donor-nav-link.active {
+    color: #ffffff;
+    font-weight: 600;
+}
+.blood-group-badge {
+    background-color: var(--dn-red);
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 0.35rem 0.85rem;
+    border-radius: 2rem;
+    display: inline-block;
+}
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #f1dadd;
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 2px 8px rgba(133, 13, 32, 0.04);
+}
+.stat-number {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--dn-red-dark);
+}
+.profile-card {
+    background: #ffffff;
+    border: 1px solid #f1dadd;
+    border-radius: 0.75rem;
+    padding: 1.75rem;
+    box-shadow: 0 2px 12px rgba(133, 13, 32, 0.05);
+}
+.eligibility-box {
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    border-left: 5px solid transparent;
+}
+.eligibility-box.eligible {
+    background-color: #f0fdf4;
+    border-color: #22c55e;
+    color: #14532d;
+}
+.eligibility-box.ineligible {
+    background-color: #fef2f2;
+    border-color: #ef4444;
+    color: #7f1d1d;
+}
+.eligibility-box.cooldown {
+    background-color: #f0f9ff;
+    border-color: #0284c7;
+    color: #0c4a6e;
+}
+.eligibility-box.warning {
+    background-color: #fffbeb;
+    border-color: #f59e0b;
+    color: #78350f;
+}
+.status-pill {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+}
+
+/* ── Phase 5 — Hospital & Admin Management ──────────────────────── */
+.filter-box {
+    background: #ffffff;
+    border: 1px solid #f1dadd;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(133, 13, 32, 0.04);
+}
+.dn-table {
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+.dn-table th {
+    background-color: var(--dn-soft);
+    color: var(--dn-red-dark);
+    font-weight: 600;
+}
+.verification-badge-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+.verification-badge-verified {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+.verification-badge-rejected {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+.account-badge-active {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+.account-badge-suspended {
+    background-color: #fef2f2;
+    color: #991b1b;
+}
+.account-badge-inactive {
+    background-color: #f3f4f6;
+    color: #4b5563;
+}
+.account-badge-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* ── Persistent Sidebar & Dashboard Layout ──────────────────────── */
+.dn-dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f8fafc;
+}
+
+.dn-sidebar {
+    width: 270px;
+    background: #ffffff;
+    border-right: 1px solid #eef2f6;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    z-index: 1030;
+}
+
+@media (min-width: 992px) {
+    .dn-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+    }
+}
+
+.dn-sidebar-brand {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+.dn-sidebar-brand .brand-icon {
+    font-size: 1.5rem;
+    color: var(--dn-red);
+}
+.dn-sidebar-brand .brand-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--dn-red-dark);
+    margin: 0;
+    line-height: 1.1;
+}
+.dn-sidebar-brand .brand-sub {
+    font-size: 0.72rem;
+    color: #64748b;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.dn-user-card {
+    padding: 1rem 1.25rem;
+    margin: 1rem;
+    background: #fffafa;
+    border: 1px solid #fee2e2;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.dn-avatar-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--dn-red), var(--dn-red-dark));
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(181, 18, 43, 0.25);
+}
+.dn-user-info {
+    overflow: hidden;
+}
+.dn-user-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.dn-user-role-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    display: inline-block;
+    background: #fee2e2;
+    color: var(--dn-red-dark);
+}
+
+.dn-sidebar-menu {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 0.5rem 0.75rem;
+}
+.dn-menu-heading {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+    padding: 0.75rem 0.75rem 0.25rem;
+}
+.dn-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.5rem;
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.15s ease-in-out;
+    margin-bottom: 0.25rem;
+}
+.dn-menu-item .menu-icon {
+    font-size: 1.15rem;
+    width: 22px;
+    text-align: center;
+}
+.dn-menu-item:hover {
+    color: var(--dn-red);
+    background-color: #fff1f2;
+}
+.dn-menu-item.active {
+    color: var(--dn-red-dark);
+    background-color: #ffe4e6;
+    font-weight: 700;
+    border-left: 3px solid var(--dn-red);
+}
+.dn-menu-item.disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+.dn-menu-item .badge {
+    font-size: 0.7rem;
+}
+
+.dn-sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid #f1f5f9;
+}
+.dn-logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.55rem;
+    border-radius: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fee2e2;
+    transition: all 0.2s ease;
+}
+.dn-logout-btn:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ── Top Header Bar ─────────────────────────────────────────── */
+.dn-topbar {
+    height: 64px;
+    background: #ffffff;
+    border-bottom: 1px solid #eef2f6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+.dn-main-content {
+    flex-grow: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+
