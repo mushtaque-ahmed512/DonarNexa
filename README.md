@@ -109,8 +109,8 @@ All demo accounts are pre-loaded via `sql/seed.sql` and application startup seed
 Edit `src/main/resources/application.properties` (or set environment variables):
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/donornexa_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-spring.datasource.username=root
-spring.datasource.password=software@muet19
+spring.datasource.username=****
+spring.datasource.password=********
 ```
 
 ### Option 1: Running with Maven Spring Boot Plugin
